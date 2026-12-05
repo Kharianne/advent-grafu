@@ -2,8 +2,6 @@
 
 Interaktivní studijní materiál k informační gramotnosti: příběh ze Severního pólu o tom, jak snadno může graf zmást. Učební materiál vznikl jako součást studia předmětu DigCompEdu - Technologie ve vzdělávání na Filozofické fakultě MUNI.
 
-Odkaz na GitHub page:
-
 Celý příběh je inspirován [Advent of Code](https://adventofcode.com/) - předvánoční výzvou v algoritmizaci pro všechny programátory. Proto se společně ocitáme na severním pólu a pomáháme skřítkům zvládnout krizi, která se na ně přivalila jako sněhová koule.
 
 Při pomoci skřítkům se dozvíte, jak fungují různé manipulace s grafy, na co si dávat pozor, když graf čtete a jak se sami takovým chybám vyvarovat.
@@ -16,6 +14,8 @@ V průběhu příběhu se seznámíte se 4 takovými manipulacemi:
 - různé jednotky na ose x při srovnávání grafu
 
 Nakonec jsou i dvě ukázky z českého prostředí, které se opravdu odehrály.
+
+> ## 🎄 [Spustit Advent grafů →](https://kharianne.github.io/advent-grafu/)
 
 ## Využití AI při tvorbě
 
