@@ -140,8 +140,9 @@
       typ: "sloupce",
       osa: { popisek: "Zabalené dárky za hodinu", min: 90, max: 96, krok: 1 },
       polozky: BALICI,
-      popis: "Sloupcový graf Soutěž o nejrychlejšího baliče. Osa y: zabalené dárky za hodinu, začíná na 90 a končí na 96. " +
-        "Šroubal 95, Matička 94, Hepčík 93, Kulička 92, Vidlička 91. Všechny sloupce mají stejnou barvu. " +
+      bezHodnot: true, // čísla u sloupců chybí – hodnoty jde vyčíst jen z osy
+      popis: "Sloupcový graf Soutěž o nejrychlejšího baliče, bez čísel u sloupců. Osa y: zabalené dárky za hodinu, začíná na 90 a končí na 96, dílky po jedné. " +
+        "Podle osy sahají sloupce: Šroubal k 95, Matička k 94, Hepčík k 93, Kulička k 92, Vidlička k 91. Všechny sloupce mají stejnou barvu. " +
         "Šroubalův sloupec je pětkrát vyšší než Vidličkův."
     },
     cnbNovinky: {
@@ -744,7 +745,7 @@
         x: x.toFixed(1), y: sy(p[1]).toFixed(1), width: sirka.toFixed(1),
         height: (sy(min) - sy(p[1])).toFixed(1), "class": "chart-bar"
       }));
-      text(el, x + sirka / 2, sy(p[1]) + 13, cislo(p[1]), "chart-value chart-value--inside", "middle");
+      if (!g.bezHodnot) text(el, x + sirka / 2, sy(p[1]) + 13, cislo(p[1]), "chart-value chart-value--inside", "middle");
       text(el, x + sirka / 2, T + ph + 18, p[0], "chart-cat", "middle");
     });
     cara(el, L, T, L, T + ph, "chart-axis");
