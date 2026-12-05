@@ -1,0 +1,6 @@
+Písma Literata (TypeTogether pro Google), Source Code Pro (Adobe), Caveat (Impallari Type)
+a Grenze Gotisch (Omnibus-Type) jsou šířena pod licencí SIL Open Font License 1.1:
+https://openfontlicense.org
+
+Soubory .woff2 pocházejí z projektu Fontsource (https://fontsource.org), obsahují jen
+latinku a rozšířenou latinku (čeština).

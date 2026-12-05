@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<!--
+  Advent grafů
+  Texty (příběh, otázky, zpětná vazba a vysvětlení): © 2026 Kharianne, licence CC BY-SA 4.0
+  https://creativecommons.org/licenses/by-sa/4.0/deed.cs
+  Na kód a grafické zpracování se licence nevztahuje. Podrobnosti v README.md.
+-->
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Advent grafů</title>
+  <meta name="description" content="Interaktivní příběh ze Severního pólu o tom, jak snadno může graf zmást.">
+  <meta name="author" content="Kharianne">
+  <link rel="preload" href="fonts/literata-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%AD%90%3C/text%3E%3C/svg%3E">
+  <!-- Číslo verze (?v=…) změňte po každé úpravě CSS nebo JS, jinak prohlížeče můžou použít starou verzi z mezipaměti. -->
+  <link rel="stylesheet" href="css/style.css?v=2026-12-04-3">
+  <script src="js/app.js?v=2026-12-04-3" defer></script>
+</head>
+<body>
+
+<a class="skip-link" href="#obsah-stranky">Přeskočit na obsah</a>
+
+<!-- ============ POSTRANNÍ MENU ============
+     Menu se sestaví automaticky z jednotlivých <article class="page">.
+     Stačí přidat novou stránku s atributy data-chapter a data-title. -->
+<aside class="sidebar" data-open="false">
+  <div class="sidebar-head">
+    <a class="brand" href="#uvod">Advent grafů</a>
+    <span class="star-count" role="status" aria-live="polite">
+      <span class="visually-hidden">Získané hvězdičky: </span><span class="star-count-num">0</span><span aria-hidden="true"> ★</span>
+    </span>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu">Obsah</button>
+  </div>
+  <nav id="menu" class="menu" aria-label="Obsah"></nav>
+  <div class="sidebar-foot">
+    <button class="reset" type="button" aria-expanded="false" aria-controls="reset-confirm">Začít znovu</button>
+    <div class="reset-confirm" id="reset-confirm" hidden>
+      <p>Smazat všechny hvězdičky i tipy a začít znovu od úvodu?</p>
+      <button class="reset-yes" type="button">Smazat</button>
+      <button class="reset-no" type="button">Zrušit</button>
+    </div>
+    <p>Texty: Kharianne, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.cs" target="_blank" rel="noopener">CC&nbsp;BY-SA&nbsp;4.0</a></p>
+    <p>Inspirováno <a href="https://adventofcode.com/" target="_blank" rel="noopener">Advent of Code</a></p>
+  </div>
+</aside>
+
+<main id="obsah-stranky" tabindex="-1">
+
+  <!-- ============ ÚVOD ============ -->
+  <article class="page" id="uvod" data-chapter="Úvod" data-title="Úvod">
+    <div class="hero">
+      <svg class="hero-scene" viewBox="0 0 1120 380" preserveAspectRatio="xMidYMid slice" role="img" focusable="false" aria-label="Ilustrace: noc na Severním pólu. Na tmavé obloze svítí hvězdy a zelenofialová polární záře, padá sníh. Uprostřed zasněžené krajiny stojí dřevěná Santova dílna se zasněženou střechou, rozsvícenými okny a kouřícím komínem. Kolem ní rostou zasněžené smrky.">
+        <defs>
+          <linearGradient id="nebe" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#081326"/>
+            <stop offset="0.7" stop-color="#1a3157"/>
+            <stop offset="1" stop-color="#2b4a73"/>
+          </linearGradient>
+          <linearGradient id="polarni-zare" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#5fe0d4" stop-opacity="0"/>
+            <stop offset="0.35" stop-color="#5fe0d4" stop-opacity="0.55"/>
+            <stop offset="0.7" stop-color="#8f7cf0" stop-opacity="0.45"/>
+            <stop offset="1" stop-color="#8f7cf0" stop-opacity="0"/>
+          </linearGradient>
+          <filter id="rozmazat" x="-20%" y="-50%" width="140%" height="200%"><feGaussianBlur stdDeviation="14"/></filter>
+          <filter id="zar" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6"/></filter>
+        </defs>
+        <rect width="1120" height="380" fill="url(#nebe)"/>
+        <g class="hero-stars"></g>
+        <path class="aurora" d="M-40 120 C 180 40, 380 170, 600 90 S 980 40, 1180 120" stroke="url(#polarni-zare)" stroke-width="60" fill="none" filter="url(#rozmazat)"/>
+        <path class="aurora aurora-2" d="M-40 170 C 220 110, 420 210, 660 140 S 1000 110, 1180 170" stroke="url(#polarni-zare)" stroke-width="34" fill="none" filter="url(#rozmazat)" opacity="0.7"/>
+        <!-- vzdálené kopce -->
+        <path d="M0 300 C 140 250, 260 270, 380 255 S 640 230, 760 262 S 1000 240, 1120 270 V380 H0Z" fill="#2c4a6e"/>
+        <!-- stromy -->
+        <g fill="#16304a">
+          <path d="M470 304 l26 -70 l26 70z M480 279 l16 -50 l16 50z"/>
+          <path d="M522 310 l18 -48 l18 48z"/>
+          <path d="M930 300 l24 -66 l24 66z M940 276 l14 -46 l14 46z"/>
+          <path d="M990 306 l18 -48 l18 48z"/>
+        </g>
+        <g fill="#e9f1f8">
+          <path d="M488 255 l8 -21 l8 21 q-8 -4 -16 0z"/>
+          <path d="M946 254 l8 -20 l8 20 q-8 -4 -16 0z"/>
+        </g>
+        <!-- dílna -->
+        <g class="workshop">
+          <rect x="752" y="138" width="26" height="70" fill="#5a3826"/>
+          <rect x="748" y="132" width="34" height="12" rx="3" fill="#eef4fa"/>
+          <g class="smoke" fill="#c9d4e0">
+            <circle cx="768" cy="112" r="10" opacity="0.55"/>
+            <circle cx="782" cy="88" r="14" opacity="0.4"/>
+            <circle cx="800" cy="60" r="18" opacity="0.25"/>
+          </g>
+          <rect x="580" y="215" width="250" height="110" fill="#7b4b2c"/>
+          <g stroke="#6a3f24" stroke-width="2">
+            <line x1="580" y1="240" x2="830" y2="240"/>
+            <line x1="580" y1="265" x2="830" y2="265"/>
+            <line x1="580" y1="290" x2="830" y2="290"/>
+          </g>
+          <path d="M560 222 L705 140 L850 222 Z" fill="#a33a2e"/>
+          <path d="M556 224 Q 600 196 640 186 L705 146 L770 186 Q 812 196 854 224 Q 830 236 812 226 Q 790 240 768 228 Q 742 242 716 230 Q 690 244 664 230 Q 636 242 612 228 Q 584 238 556 224Z" fill="#f2f7fc"/>
+          <g filter="url(#zar)" fill="#ffcf6e" opacity="0.8">
+            <rect x="606" y="246" width="44" height="40"/>
+            <rect x="760" y="246" width="44" height="40"/>
+          </g>
+          <rect x="608" y="248" width="40" height="36" fill="#ffd88a"/>
+          <rect x="762" y="248" width="40" height="36" fill="#ffd88a"/>
+          <g stroke="#7b4b2c" stroke-width="3">
+            <line x1="628" y1="248" x2="628" y2="284"/><line x1="608" y1="266" x2="648" y2="266"/>
+            <line x1="782" y1="248" x2="782" y2="284"/><line x1="762" y1="266" x2="802" y2="266"/>
+          </g>
+          <rect x="684" y="258" width="42" height="67" rx="20" fill="#4a2c1a"/>
+          <circle cx="716" cy="294" r="3" fill="#ffd34d"/>
+        </g>
+        <!-- sníh v popředí -->
+        <path d="M0 318 C 180 300, 360 330, 560 316 S 900 300, 1120 322 V380 H0Z" fill="#c9d8e8"/>
+        <path d="M0 342 C 220 330, 420 356, 640 342 S 940 330, 1120 348 V380 H0Z" fill="#dfe8f2"/>
+        <g class="hero-snow"></g>
+      </svg>
+      <div class="hero-text">
+        <h1>Advent grafů</h1>
+        <p>Příběh ze Severního pólu o tom, jak snadno může graf zmást.</p>
+      </div>
+    </div>
+
+    <div class="prose">
+      <p>Grafy dokážou ukázat spoustu čísel najednou. Stejně snadno ale dokážou čtenáře splést – a to i samotného Santu Clause. V tomto příběhu budete se skřítky pátrat, co se na Severním pólu stalo, a naučíte se poznat, kdy vás graf může svést na scestí.</p>
+      <h2>Jak to funguje</h2>
+      <ul>
+        <li>Čtěte příběh a pozorně si prohlížejte obrázky. Všechny části najdete v obsahu a můžete se k nim kdykoli vrátit.</li>
+        <li>Na konci kapitoly vás čeká otázka. Za správnou odpověď získáte hvězdičku <span class="gold" aria-hidden="true">★</span>.</li>
+        <li>Celý příběh i se dvěma skutečnými grafy na konci zabere zhruba 30 minut, každá kapitola asi 5. Nemusíte ho projít najednou – prohlížeč si pamatuje, kde jste skončili, i získané hvězdičky.</li>
+      </ul>
+      <p><a class="button" href="#k1-dilna">Začít první kapitolu</a></p>
+    </div>
+  </article>
+
+
+  <!-- ============ KAPITOLA 1 ============ -->
+
+  <!-- 1.1 Vzkaz na nástěnce -->
+  <article class="page" id="k1-dilna" data-chapter="Kapitola 1" data-title="Santova dílna">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 1 ---</p>
+      <h1>Santova dílna, Severní pól</h1>
+    </header>
+
+    <div class="prose story">
+      <p>„Co se to tady děje?!“ vykřikl jeden ze starších skřítků. „Proč se tu shlukujete zrovna v nejužším místě?“ pokračoval. Místo odpovědi zachytil jenom šeptání a koutkem oka zachytil plačící mladou skřítku, která se ještě zaučovala.</p>
+      <p>„Pocem,“ křiknul a ukázal prstem na uplakanou skřítku. „Teče ti nudle…, vysmrkej se a řekni mi, co se tady děje.“</p>
+      <p>Skřítka vytáhla z kapsy ušmudlaný kapesníček, a zatímco hlasitě smrkala, ukazovala prstem na nástěnku, kde byl přišpendlený kousek papíru, na kterém se psalo:</p>
+    </div>
+
+    <figure class="corkboard">
+      <figcaption class="visually-hidden">Obrázek: korková nástěnka v dílně. Uprostřed je červeným špendlíkem připíchnutý ručně psaný vzkaz od Santy. Vedle něj visí žlutý lísteček s nápisem „Inventura stuh v pátek!“ a papír s rozpisem směn v balírně. Text Santova vzkazu:</figcaption>
+      <div class="cork-note cork-note--sticky" aria-hidden="true">Inventura stuh<br>v pátek!</div>
+      <div class="cork-note cork-note--list" aria-hidden="true">
+        <strong>Směny v balírně</strong>
+        <span class="fake-lines"></span>
+      </div>
+      <div class="santa-note">
+        <span class="pin" aria-hidden="true"></span>
+        <p>Moji milí skřítci a skřítkyně,</p>
+        <p>lidé už nechtějí Vánoce. Kdo jsem, abych je nutil se mnou oslavovat?<br>
+        Nehledejte mě, odcházím.</p>
+        <p class="signature">Santa Claus</p>
+      </div>
+    </figure>
+
+    <div class="prose story">
+      <p>„To přece není možné,“ mumlal skřítek, „aby lidé nechtěli Vánoce? Jak na to ten Santa přišel…“ Chvíli ještě stál na místě a přemýšlel.</p>
+    </div>
+  </article>
+
+
+  <!-- 1.2 V Santově kanceláři -->
+  <article class="page" id="k1-kancelar" data-chapter="Kapitola 1" data-title="V Santově kanceláři">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 1 ---</p>
+      <h1>V Santově kanceláři</h1>
+    </header>
+
+    <div class="prose story">
+      <p>„Do Santovy kanceláře, pronto!“ zvolal tak nahlas, až mladá skřítka nadskočila a houf ostatních skřítků se na něj polekaně otočil, ale to už si prodíral cestu davem skřítků hlava nehlava. Santova kancelář zůstala pootevřená, neváhal a vběhl dovnitř. V duchu zajásal, protože nebude muset hledat svůj šperhák, aby zámek odemkl. Hned se ale zastavil, protože vůbec netušil, co vlastně hledá. Kancelář vypadala jako obvykle. V jednom koutě se válely vzorky balicího papíru, v druhém zase vzorky stuh. Knihy na poličkách byly vzorně vyskládané a za oknem se třpytil první zimní sníh.</p>
+      <p>„Hrnek!“ vykřikl, protože si uvědomil, že musí být ještě teplý. Pořád byl oranžový. Santa totiž dostal loni od skřítků kouzelný hrneček, který měnil barvu podle teploty nápoje uvnitř. Svůj oblíbený jablečno-skořicový čaj si musel udělat před chvilkou. Skřítek přišel blíž ke stolu a očima hledal, co tak asi mohlo Santu přimět si myslet, že lidé už nechtějí Vánoce… a vtom to spatřil – pod hrnkem leželo dnešní vydání Deníku Sever. Na hlavní stránce byl velký titulek: <i>Prozkoumejte s námi, co si lidé myslí o Vánocích</i>, a hned pod ním byl ten graf. Skřítek zalapal po dechu, chytil se za hruď, a kdyby ho právě přiběhnuvší skřítci nezachytili, jisto jistě by se sklátil k zemi.</p>
+    </div>
+
+    <figure class="desk">
+      <figcaption class="visually-hidden">Obrázek: titulní strana novin Deník Sever leží na Santově dřevěném stole. Pod velkým titulkem je koláčový graf k otázce „Chcete letos Vánoce?“. Přímo na legendě grafu stojí Santův oranžový hrnek s teplým čajem a úplně ji zakrývá, takže není vidět, co jednotlivé barvy znamenají. Vedle grafu je sloupek drobného textu. Obsah novinové strany:</figcaption>
+      <div class="newspaper">
+        <div class="np-masthead">
+          <span class="np-side">Ranní vydání</span>
+          <span class="np-name">Deník Sever</span>
+          <span class="np-side">Cena: 2 perníčky</span>
+        </div>
+        <p class="np-headline">Prozkoumejte s námi, co si lidé myslí o Vánocích</p>
+        <div class="np-cols">
+          <div class="np-chart">
+            <p class="np-chart-title">Chcete letos Vánoce?</p>
+            <div class="pie" data-chart="vanoce" data-palette="noviny" data-cover="hrnek"></div>
+            <p class="np-source">Anketa Deníku Sever</p>
+          </div>
+          <div class="np-text" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="ponder">
+        <p class="ponder-q">Zamyslete se, proč si Santa mohl myslet, že lidé už nechtějí Vánoce.</p>
+        <label for="tip-k1">Můj tip <span class="muted">(nepovinné)</span></label>
+        <textarea id="tip-k1" data-tip="k1" rows="3" autocomplete="off" placeholder="Santa si myslel… protože…"></textarea>
+        <p class="muted small">Na konci kapitoly si tip porovnáte s řešením.</p>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 1.3 Skvrna od čaje -->
+  <article class="page" id="k1-skvrna" data-chapter="Kapitola 1" data-title="Skvrna od čaje">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 1 ---</p>
+      <h1>Skvrna od čaje</h1>
+    </header>
+
+    <div class="prose story">
+      <p>„To-to není mo-možné, tomu ne-nevěřím,“ v rozrušení vykoktal ze sebe skřítek. „Lidé už opravdu nechtějí Vánoce. To je konec…“ dodal sklesle.</p>
+      <p>Jeden ze skřítků, kteří ho předtím zachytili, zvedl Santův hrnek a podal ho skřítkovi: „Na, napij se. To ti trošku pomůže.“ Zatímco starý skřítek upíjel stydlivě čaj, další vzal do rukou noviny a začal si graf pozorně prohlížet.</p>
+    </div>
+
+    <figure class="desk">
+      <figcaption class="visually-hidden">Obrázek: stejná strana novin Deník Sever, hrnek už ze stolu někdo zvedl. Na místě, kde stál, zůstal přes legendu grafu hnědý kroužek od čaje. Legenda je pod skvrnou čitelná. Obsah novinové strany:</figcaption>
+      <div class="newspaper">
+        <div class="np-masthead">
+          <span class="np-side">Ranní vydání</span>
+          <span class="np-name">Deník Sever</span>
+          <span class="np-side">Cena: 2 perníčky</span>
+        </div>
+        <p class="np-headline">Prozkoumejte s námi, co si lidé myslí o Vánocích</p>
+        <div class="np-cols">
+          <div class="np-chart">
+            <p class="np-chart-title">Chcete letos Vánoce?</p>
+            <div class="pie" data-chart="vanoce" data-palette="noviny" data-cover="skvrna"></div>
+            <p class="np-source">Anketa Deníku Sever</p>
+          </div>
+          <div class="np-text" aria-hidden="true"><span></span><span></span><span></span></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose story">
+      <p>„Podívejte se!“ zvolal skřítek a přidržel noviny před očima upíjejícího skřítka.</p>
+      <p>„No co mám jako vidět? Lidi se zbláznili a už nechtějí Vánoce…“ zamumlal.</p>
+      <p>„Podívejte se pořádně…“ dožadoval se dál skřítek.</p>
+      <p>„Co mám vidět? Je tu jenom skvrna od čaje…“ poznamenal se zamyšleným pohledem a vzápětí vyjeknul: „A jéje, no to je hrozné nedorozumění!“</p>
+    </div>
+  </article>
+
+
+  <!-- 1.4 Otázka -->
+  <article class="page" id="k1-otazka" data-chapter="Kapitola 1" data-title="Co se stalo?" data-star="k1">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 1 ---</p>
+      <h1>Co se stalo?</h1>
+    </header>
+
+    <div class="prose">
+      <p>Proč si Santa myslel, že lidé už nechtějí Vánoce? Prohlédněte si výstřižek z novin a vyberte odpověď.</p>
+    </div>
+
+    <figure class="clipping">
+      <figcaption class="visually-hidden">Obrázek: výstřižek grafu z Deníku Sever. Přes legendu je kroužek od čaje, legenda je ale čitelná.</figcaption>
+      <div class="clipping-paper">
+        <p class="np-chart-title">Chcete letos Vánoce?</p>
+        <div class="pie" data-chart="vanoce" data-palette="noviny" data-cover="skvrna"></div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="quiz" data-star="k1">
+        <fieldset>
+          <legend class="visually-hidden">Proč si Santa myslel, že lidé už nechtějí Vánoce?</legend>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">A</span>Většina lidí v anketě odpověděla NE nebo SPÍŠE NE.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Na první pohled to tak opravdu vypadá. Když ale barvy porovnáte s legendou, zjistíte, že NE a SPÍŠE NE odpovědělo dohromady jen 35&nbsp;% lidí. ANO a SPÍŠE ANO odpovědělo 60&nbsp;%.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">B</span>Horký čaj z hrnku změnil barvy v grafu.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Kouzelný hrnek mění barvu jen sám sobě a skvrna po něm zasáhla jen legendu. Barvy v grafu jsou pořád stejné. Co ale podle legendy znamenají?</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button" data-correct="true"><span class="quiz-letter">C</span>Kladné odpovědi byly v grafu červené a záporné zelené. Santa se nepodíval na legendu, a tak graf přečetl obráceně.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Správně!</strong> Červenou si obvykle spojujeme s odpovědí NE a zelenou s ANO. Graf to měl naopak, a protože legendu zakrýval hrnek, Santa si toho nevšiml.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">D</span>Santa četl loňské noviny.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Pod hrnkem leželo dnešní vydání Deníku Sever. Chyba nebyla v datu, ale v tom, jak graf vypadal.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quiz-success" hidden>
+          <p class="quiz-star"><span class="gold" aria-hidden="true">★</span> Získali jste hvězdičku za první kapitolu.</p>
+          <div class="tip-echo" data-tip="k1" hidden>
+            <p class="muted small">Váš tip z kanceláře:</p>
+            <blockquote></blockquote>
+            <p class="muted small">Trefili jste se? Ať tak, či tak, v další části se dozvíte, proč na barvách v grafech tolik záleží.</p>
+          </div>
+          <p><a class="button" href="#k1-barvy">Přečíst vysvětlení</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 1.5 Vysvětlení – lze použít i samostatně (odkaz: index.html#k1-barvy) -->
+  <article class="page" id="k1-barvy" data-chapter="Kapitola 1" data-title="Barvy v grafech">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 1 ---</p>
+      <h1>Barvy v grafech</h1>
+    </header>
+
+    <div class="prose">
+      <p class="lead">Barva je v grafu často to první, čeho si všimneme. Pokud ale znamená něco jiného, než čekáme, snadno z grafu vyčteme pravý opak.</p>
+
+      <h2>Co se stalo</h2>
+      <p>Deník Sever zveřejnil koláčový graf s výsledky ankety „Chcete letos Vánoce?“ Novináři se nejspíš chtěli zalíbit Santovi, a tak kladné odpovědi (ANO a SPÍŠE ANO) obarvili jeho červenou. Na záporné odpovědi (NE a SPÍŠE NE) jim zbyla zelená.</p>
+      <p>Kdo se na graf jen letmo podívá, uvidí velký červený díl a usoudí, že většina lidí Vánoce nechce. Santa navíc neviděl legendu, protože ji zakrýval jeho hrnek. Ve skutečnosti jsou výsledky opačné:</p>
+
+      <table class="data-table">
+        <caption>Výsledky ankety „Chcete letos Vánoce?“</caption>
+        <thead><tr><th scope="col">Odpověď</th><th scope="col">Podíl lidí</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">ANO</th><td>25&nbsp;%</td></tr>
+          <tr><th scope="row">SPÍŠE ANO</th><td>35&nbsp;%</td></tr>
+          <tr><th scope="row">SPÍŠE NE</th><td>10&nbsp;%</td></tr>
+          <tr><th scope="row">NE</th><td>25&nbsp;%</td></tr>
+          <tr><th scope="row">NEVÍM</th><td>5&nbsp;%</td></tr>
+        </tbody>
+      </table>
+      <p>Vánoce tedy chce 60&nbsp;% dotázaných, nechce je 35&nbsp;% a 5&nbsp;% neví.</p>
+
+      <h2>Barvy mají svůj význam</h2>
+      <p>Barvy si spojujeme s pocity a významy. V grafech se ustálily hlavně tyto:</p>
+      <ul>
+        <li><strong>zelená</strong> – ano, souhlas, růst, úspěch,</li>
+        <li><strong>červená</strong> – ne, nesouhlas, pokles, problém,</li>
+        <li>u grafů podle pohlaví často <strong>modrá</strong> pro muže a <strong>červená</strong> nebo <strong>růžová</strong> pro ženy.</li>
+      </ul>
+      <p>Barvu vnímáme dřív, než si přečteme legendu. Když graf zažitý význam barev obrátí, snadno ho pochopíme obráceně – přesně jako Santa.</p>
+    </div>
+
+    <figure class="compare">
+      <div class="compare-grid">
+        <div class="compare-item compare-item--bad" role="group" aria-labelledby="srovnani-1">
+          <div class="pie pie--small" data-chart="vanoce" data-palette="noviny"></div>
+          <p class="compare-label" id="srovnani-1"><span class="mark mark--bad" aria-hidden="true">✗</span> Prohozené barvy matou</p>
+        </div>
+        <div class="compare-item" role="group" aria-labelledby="srovnani-2">
+          <div class="pie pie--small" data-chart="vanoce" data-palette="zazite"></div>
+          <p class="compare-label" id="srovnani-2"><span class="mark mark--good" aria-hidden="true">✓</span> Zažité barvy</p>
+        </div>
+        <div class="compare-item" role="group" aria-labelledby="srovnani-3">
+          <div class="pie pie--small" data-chart="vanoce" data-palette="neutralni"></div>
+          <p class="compare-label" id="srovnani-3"><span class="mark mark--good" aria-hidden="true">✓</span> Neutrální barvy</p>
+        </div>
+      </div>
+      <figcaption>Stejná data ve třech barevných variantách. Čtenáře mate jen ta první.<span class="visually-hidden"> První varianta má kladné odpovědi červeně a záporné zeleně, druhá kladné zeleně a záporné červeně, třetí kladné modře a záporné oranžově.</span></figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>Jak graf číst</h2>
+      <ol>
+        <li>Než si uděláte závěr, přečtěte si nadpis a legendu.</li>
+        <li>Zjistěte, kterou odpověď označuje která barva. Nespoléhejte na zvyk.</li>
+        <li>Sečtěte, co k sobě patří: ANO a SPÍŠE ANO dávají dohromady 60&nbsp;%.</li>
+      </ol>
+
+      <h2>Jak graf vytvořit</h2>
+      <ul>
+        <li>Pokud mají barvy zažitý význam, dodržte ho: ANO zeleně, NE červeně.</li>
+        <li>Nebo zvolte barvy, které žádný ustálený význam nemají, například modrou a oranžovou.</li>
+        <li>Vždy připojte legendu. Ještě lepší je popsat části grafu přímo, aby čtenář nemusel přeskakovat očima mezi grafem a legendou.</li>
+      </ul>
+
+      <aside class="tip">
+        <p><strong>Víte, že…</strong> červenou a zelenou od sebe špatně rozlišuje zhruba každý dvanáctý muž? Má poruchu barvocitu. Modrou a oranžovou rozliší většina z nich bez potíží. I proto by barva neměla být v grafu jediným nositelem informace.</p>
+      </aside>
+
+      <p class="summary"><strong>Shrnutí:</strong> Při čtení grafu vždy zkontrolujte legendu. Při tvorbě grafu zažitý význam barev dodržte, nebo se mu úplně vyhněte – a legendu nikdy nevynechávejte.</p>
+    </div>
+  </article>
+
+  <!-- ============ KAPITOLA 2 ============ -->
+
+  <!-- 2.1 Výrobní pás -->
+  <article class="page" id="k2-hala" data-chapter="Kapitola 2" data-title="Výrobní pás">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 2 ---</p>
+      <h1>Santova kancelář, Severní pól</h1>
+    </header>
+
+    <div class="prose story">
+      <p>Jakmile se skřítek vzpamatoval, ukázal prstem na skřítka hned vedle a zavelel: „Ty, běž k Santovi domů, promluv s paní Santovou, možná bude vědět, kde teď Santa je.“ Skřítek neváhal, otočil se a úprkem uháněl ze Santovy kanceláře.</p>
+      <p>„Dneska musíme začít vyrábět dárky, nebo to do Vánoc nestihneme,“ připomněl druhý skřítek s obavami v očích.</p>
+      <p>„Do dílny!“ zavelel horlivě skřítek, který stál na druhé straně stolu. Skřítci už už začali vyrážet, když je náš zkušený skřítek zastavil.</p>
+      <p>„Stát! Nikam se nejde,“ zahřměl tak nahlas, že některým skřítkům nadskočily čepičky. „Vždyť ani nevíte, co máte vyrábět,“ pokračoval.</p>
+      <p>„Vy dva…“ ukázal na skřítka, co chtěl hned vyrazit do dílny, a malou skřítku, které se ještě v očích leskly slzy. „Běžte do dílny a zkuste rozběhat výrobní pás. My tu zatím zůstaneme a zkusíme vypátrat, co letos děti chtějí k Vánocům.“</p>
+
+      <h2 class="scene">Výrobní hala Santovy dílny, Severní pól</h2>
+      <p>Když skřítek se skřítkou doběhli do dílny, na chvilku se zastavili s úžasem v očích, obrovská hala, plná nejroztodivnějších přístrojů tyčících se nad výrobním pásem, je vždycky fascinovala.</p>
+      <p>„Tak kde začnem?“ zeptal se skřítek, když vyšli k ovládacímu panelu.</p>
+      <p>„Hmmm…“ začala se skřítka rozhlížet po tlačítkách před sebou. „Co takhle zkusit tohlento velké červené tlačítko…“ zakníkla. Druhý skřítek na nic nečekal a okamžitě tlačítko vší silou zmáčknul. Ozvalo se syčení, hřmot motoru a z průduchů, které vedly kolem celého pásu, začala stoupat pára.</p>
+      <p>Pás se pomalu rozjel.</p>
+      <p>„A jak rychle to má vlastně jet?“ zeptala se skřítka.</p>
+      <p>Skřítek pokrčil rameny. Prohrabali spolu všechny šuplíky pod ovládacím panelem, ale návod nikde. Našli jen zažloutlý papír s nadpisem <i>Loňské nastavení pásu</i> a grafem, jak rychle pás jezdil loni.</p>
+      <p>„To bude stačit,“ prohlásil skřítek. „Stroj umí vytisknout graf, jak rychle zrovna jede. Budeme točit knoflíkem, dokud nebude výtisk stejný jako ten loňský.“</p>
+      <p>Otočil knoflíkem rychlosti a stroj s cvaknutím vyplivl výtisk. Čára byla skoro placatá. Otočil víc. Pořád moc placatá. Ještě víc… Po desátém výtisku přiložila skřítka čerstvý papír k loňskému a obě čáry vypadaly úplně stejně.</p>
+      <p>„No a je to! To bylo fakt jednoduchý… se s tim furt nadělá,“ říkal pyšně skřítek. Malá skřítka ho ale začala tahat za rukáv a ukazovala směrem k pásu. „Co je? Vždyť to hezky jede.“ Když se ale zadíval pozorně, došlo mu, že pás jede příliš rychle.</p>
+      <p>Dřevěné kostky, které měly při zkušební jízdě pomalu putovat od jednoho stroje ke druhému, kolem nich jen svištěly. Bruska je nestíhala obrousit, natěrač nestíhal natírat a na konci pásu rostla hromada hrbolatých a nenatřených kostek. Jedna dokonce vylétla z pásu a trefila skřítka do čepice.</p>
+      <p>„Zastav to! Zastav to!“ vyjekla skřítka.</p>
+      <p>Skřítek znovu praštil do červeného tlačítka a pás se s dlouhým zaskřípěním zastavil.</p>
+      <p>„Vždyť jsme to nastavili přesně podle loňska,“ bránil se skřítek a ukázal na oba papíry. „Podívej, čára je úplně stejná!“</p>
+    </div>
+
+    <figure class="wall">
+      <figcaption class="visually-hidden">Obrázek: dva papíry vedle sebe na ovládacím panelu. Vlevo zažloutlý papír s loňským nastavením pásu, který skřítci našli v šuplíku, vpravo poslední výtisk ze stroje. Oba obsahují spojnicový graf a na první pohled vypadají úplně stejně. Jednotky u osy x jsou napsané malým písmem. Obsah obou papírů:</figcaption>
+      <div class="paper-wrap paper-wrap--tilt-left">
+        <div class="paper paper--old">
+          <p class="paper-title">Loňské nastavení pásu</p>
+          <div data-chart="pasLoni"></div>
+        </div>
+      </div>
+      <div class="paper-wrap paper-wrap--tilt-right">
+        <div class="paper printout">
+          <p class="paper-title">Výtisk ze stroje</p>
+          <div data-chart="pasLetos"></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="ponder">
+        <p class="ponder-q">Zamyslete se, jestli pás opravdu jede stejně jako loni.</p>
+        <label for="tip-k2">Můj tip <span class="muted">(nepovinné)</span></label>
+        <textarea id="tip-k2" data-tip="k2" rows="3" autocomplete="off" placeholder="Myslím, že pás jede… protože…"></textarea>
+        <p class="muted small">Na konci kapitoly si tip porovnáte s řešením.</p>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 2.2 Stejná čára? -->
+  <article class="page" id="k2-otazka" data-chapter="Kapitola 2" data-title="Stejná čára?" data-star="k2">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 2 ---</p>
+      <h1>Stejná čára?</h1>
+    </header>
+
+    <div class="prose story">
+      <p>V tu chvíli se rozlétly dveře haly a dovnitř vběhl udýchaný starší skřítek s pomačkaným seznamem dárků v ruce.</p>
+      <p>„Tak co, jede to?“ zeptal se, ale pak zahlédl hromadu kostek na konci pásu. „Proboha, co se tady stalo?“</p>
+      <p>„Pás jede moc rychle,“ pípla skřítka.</p>
+      <p>„Ale nastavili jsme ho přesně podle loňského grafu,“ dodal rychle skřítek a strčil mu oba papíry pod nos. „Koukněte, čára je úplně stejná.“</p>
+      <p>Starší skřítek si nasadil brýle a chvíli grafy mlčky porovnával. Pak mu obočí vyjelo až pod čepici. „Stejná čára ještě neznamená stejnou rychlost,“ zabručel.</p>
+    </div>
+
+    <figure class="wall wall--compact">
+      <figcaption class="visually-hidden">Obrázek: znovu oba papíry vedle sebe – vlevo loňské nastavení pásu, vpravo letošní výtisk ze stroje. Obsah obou papírů:</figcaption>
+      <div class="paper-wrap paper-wrap--tilt-left">
+        <div class="paper paper--old">
+          <p class="paper-title">Loňské nastavení pásu</p>
+          <div data-chart="pasLoni"></div>
+        </div>
+      </div>
+      <div class="paper-wrap paper-wrap--tilt-right">
+        <div class="paper printout">
+          <p class="paper-title">Výtisk ze stroje</p>
+          <div data-chart="pasLetos"></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="quiz" data-star="k2">
+        <fieldset>
+          <legend class="quiz-question">Proč pás jede příliš rychle, i když čára na letošním výtisku vypadá stejně jako loni?</legend>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">A</span>Na ose y jsou letos dlaždice, loni tam byly metry pásu.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Oba grafy mají na ose y stejnou jednotku – ujeté dlaždice. Podívejte se pozorně na druhou osu.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button" data-correct="true"><span class="quiz-letter">B</span>Na ose x je letos čas v minutách, loni byl v hodinách.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Správně!</strong> Loni znamenal jeden dílek na ose x hodinu, letos jen minutu. Čára je stejně strmá, ale pás teď za minutu ujede tolik, kolik loni za hodinu. Jede tedy šedesátkrát rychleji.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">C</span>Osa y letos začíná na stovce, loni začínala na nule.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Oba grafy začínají na ose y nulou. Rozdíl je jinde – porovnejte popisky na ose x.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">D</span>Letošní čára stoupá strměji, jen to na první pohled není poznat.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Čáry jsou opravdu stejně strmé. Stejný sklon ale může znamenat jinou rychlost, když každý dílek na ose x představuje jiný kus času.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quiz-success" hidden>
+          <p class="quiz-star"><span class="gold" aria-hidden="true">★</span> Získali jste hvězdičku za druhou kapitolu.</p>
+          <div class="tip-echo" data-tip="k2" hidden>
+            <p class="muted small">Váš tip z výrobní haly:</p>
+            <blockquote></blockquote>
+            <p class="muted small">Trefili jste se? Ať tak, či tak, v další části se dozvíte, proč se vyplatí číst popisky os.</p>
+          </div>
+          <p><a class="button" href="#k2-osa-x">Přečíst vysvětlení</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 2.3 Vysvětlení – lze použít i samostatně (odkaz: index.html#k2-osa-x) -->
+  <article class="page" id="k2-osa-x" data-chapter="Kapitola 2" data-title="Jednotky na ose x">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 2 ---</p>
+      <h1>Jednotky a měřítko na ose x</h1>
+    </header>
+
+    <div class="prose">
+      <h2>Co se stalo</h2>
+      <p>Skřítci neměli návod, jen loňský graf. Točili knoflíkem rychlosti tak dlouho, dokud čára na výtisku nevypadala stejně jako loni. Jenže loňský graf měl čas na ose x v hodinách a letošní výtisk ho má v minutách. Obě čáry stoupají o 60 dlaždic na jeden dílek osy x, loni ale jeden dílek znamenal hodinu a letos minutu. Pás tak jel šedesátkrát rychleji: místo 60 dlaždic za hodinu ujel 60 dlaždic za minutu.</p>
+
+      <h2>Proč nás to mate</h2>
+      <p>Když porovnáváme dva grafy, díváme se hlavně na tvar a sklon čáry. Popisky os snadno přeskočíme, a tak si nevšimneme, že každý graf měří něco jiného. Rozdíl je vidět teprve tehdy, když oba pásy nakreslíme na stejnou osu:</p>
+    </div>
+
+    <figure class="compare compare--single">
+      <div class="compare-item">
+        <div data-chart="pasPorovnani"></div>
+      </div>
+      <figcaption>Na stejné ose x (v minutách) je rozdíl hned vidět: letošní pás ujede za minutu tolik, kolik loňský za hodinu.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>Jak grafy číst</h2>
+      <ul>
+        <li>Než porovnáte dva grafy, přečtěte si popisky obou os a zkontrolujte jednotky.</li>
+        <li>Zjistěte, jak velký kus představuje jeden dílek na ose x – minutu, hodinu, nebo rok?</li>
+        <li>Pokud se jednotky liší, převeďte hodnoty na stejnou jednotku: 60 dlaždic za hodinu je 1 dlaždice za minutu.</li>
+      </ul>
+
+      <h2>Jak grafy vytvořit</h2>
+      <ul>
+        <li>Grafy, které budou lidé porovnávat, kreslete ve stejných jednotkách a ve stejném měřítku.</li>
+        <li>Jednotky vždy uveďte v popisku osy.</li>
+        <li>Body na ose x rozmístěte podle skutečného času. Když roky 2010, 2020, 2024 a 2025 stojí v grafu ve stejných rozestupech, graf zkreslí, jak rychle se věci měnily.</li>
+      </ul>
+    </div>
+  </article>
+
+
+  <!-- ============ KAPITOLA 3 ============ -->
+
+  <!-- 3.1 Seznam přání -->
+  <article class="page" id="k3-seznam" data-chapter="Kapitola 3" data-title="Seznam přání">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 3 ---</p>
+      <h1>Mezitím v Santově kanceláři, Severní pól</h1>
+    </header>
+
+    <div class="prose story">
+      <p>Zatímco se skřítek se skřítkou ve výrobní hale snažili rozběhnout pás, obraceli ostatní skřítci Santovu kancelář vzhůru nohama. Hledali seznam přání – tedy to, co si letos děti přejí najít pod stromečkem. Bez něj nemohli vědět, co mají začít vyrábět.</p>
+      <p>„Mám to!“ zvolal starší skřítek a vytáhl zpod hromady dopisů papír s grafem. Jeho horní okraj byl zubatý, jako by ho někdo ohlodal.</p>
+      <p>Skřítci se natlačili kolem něj. Na prvním místě byly vlněné ponožky, za nimi pyžamo, osuška a láhev na vodu.</p>
+      <p>„Ponožky?“ podivil se jeden ze skřítků. „Já byl skálopevně přesvědčený, že vyhraje PlayStation 5.“</p>
+      <p>„A kde je GTA VI?“ přidal se další. „Vždyť o ničem jiném se letos nemluví.“</p>
+      <p>„No… možná se děti letos rozhodly být praktické,“ pokrčil rameny starší skřítek, ale moc přesvědčeně nezněl.</p>
+    </div>
+
+    <figure class="desk">
+      <figcaption class="visually-hidden">Obrázek: papír s grafem na Santově stole. Horní okraj papíru je zubatý, jako by ho někdo ohlodal. Chybí začátek nadpisu i horní část grafu. Obsah papíru:</figcaption>
+      <div class="paper-wrap paper-wrap--tilt-right paper-wrap--narrow">
+        <div class="paper paper--wish paper--chewed">
+          <p class="paper-title" aria-hidden="true">…ání dětí</p>
+          <div data-chart="praniOhlodane"></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="ponder">
+        <p class="ponder-q">Zamyslete se, co by mohlo být s grafem špatně.</p>
+        <label for="tip-k3">Můj tip <span class="muted">(nepovinné)</span></label>
+        <textarea id="tip-k3" data-tip="k3" rows="3" autocomplete="off" placeholder="S grafem je možná špatně…"></textarea>
+        <p class="muted small">Na konci kapitoly si tip porovnáte s řešením.</p>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 3.2 Ztracený útržek -->
+  <article class="page" id="k3-otazka" data-chapter="Kapitola 3" data-title="Ztracený útržek" data-star="k3">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 3 ---</p>
+      <h1>Ztracený útržek</h1>
+    </header>
+
+    <div class="prose story">
+      <p>„Tohle se mi nezdá,“ zamumlal starší skřítek a znovu se pustil do hory papírů. Prohrabal koš, nahlédl pod koberec a nakonec vylovil zpod Santova křesla malý útržek se stejně zubatým okrajem. Přiložil ho ke grafu a zoubky do sebe zapadly jako dílky skládačky.</p>
+      <p>„PlayStation 5! A GTA VI!“ zajásali skřítci.</p>
+      <p>Starší skřítek oba kusy slepil izolepou, popadl seznam a utíkal do výrobní haly.</p>
+    </div>
+
+    <figure class="desk">
+      <figcaption class="visually-hidden">Obrázek: stejný papír, ke kterému je izolepou přilepený nalezený útržek. Graf je teď celý. Obsah papíru:</figcaption>
+      <div class="paper-wrap paper-wrap--tilt-left paper-wrap--narrow">
+        <div class="paper paper--wish">
+          <p class="paper-title">Přání dětí</p>
+          <div data-chart="praniSlepene"></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="quiz" data-star="k3">
+        <fieldset>
+          <legend class="quiz-question">Proč to v ohlodaném grafu vypadalo, že děti nejvíc chtějí ponožky?</legend>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button" data-correct="true"><span class="quiz-letter">A</span>Chyběla horní část grafu s nejžádanějšími dárky.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Správně!</strong> Ohlodaný okraj vzal s sebou dva nejvyšší sloupce. Ve zbytku grafu se tak na první místo dostaly ponožky, i když je chtělo skoro pětkrát méně dětí než PlayStation 5.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">B</span>Graf ukazoval přání rodičů, a ne přání dětí.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Celý nadpis grafu říká, že jde o přání dětí. Problém je v tom, co v ohlodaném grafu chybělo.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">C</span>Graf řadil dárky od nejméně žádaných po nejžádanější.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Dárky jsou seřazené od nejžádanějšího, nahoře je tedy to, co chce nejvíc dětí. Co ale bylo úplně nahoře?</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">D</span>Ponožky a pyžama letos opravdu předběhla hry.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Celý graf ukazuje, že PlayStation 5 i GTA VI chtělo několikrát víc dětí než ponožky.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quiz-success" hidden>
+          <p class="quiz-star"><span class="gold" aria-hidden="true">★</span> Získali jste hvězdičku za třetí kapitolu.</p>
+          <div class="tip-echo" data-tip="k3" hidden>
+            <p class="muted small">Váš tip ze Santovy kanceláře:</p>
+            <blockquote></blockquote>
+            <p class="muted small">Trefili jste se? Ať tak, či tak, v další části se dozvíte, proč je důležité vidět celý graf.</p>
+          </div>
+          <p><a class="button" href="#k3-vyrez">Přečíst vysvětlení</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 3.3 Vysvětlení – lze použít i samostatně (odkaz: index.html#k3-vyrez) -->
+  <article class="page" id="k3-vyrez" data-chapter="Kapitola 3" data-title="Výřez z grafu">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 3 ---</p>
+      <h1>Výřez z grafu</h1>
+    </header>
+
+    <div class="prose">
+      <h2>Co se stalo</h2>
+      <p>Graf přání byl seřazený od nejžádanějších dárků. Ohlodaný okraj vzal s sebou dva nejvyšší sloupce – PlayStation 5 a GTA VI – a ze zbytku to vypadalo, že nejvíc dětí chce ponožky. Ve skutečnosti chtělo PlayStation 5 skoro pětkrát víc dětí než ponožky.</p>
+
+      <h2>Proč to není jen nehoda</h2>
+      <p>Ve skutečném světě grafy většinou nikdo neohlodá. Výřez ale někdy vznikne záměrně: autor ukáže jen tu část dat, která se mu hodí. Třeba jen roky, kdy něco rostlo, nebo jen několik vybraných položek. Takovému výběru se anglicky říká <i lang="en">cherry picking</i>, česky vybírání třešniček.</p>
+
+      <h2>Jak graf číst</h2>
+      <ul>
+        <li>Zkontrolujte, jestli vidíte celý graf: nadpis, obě osy a všechny položky.</li>
+        <li>Všímejte si nesrovnalostí. Osa v ohlodaném grafu sahala až do 500, ale nejdelší sloupec měl jen 104 – to napovídá, že něco chybí.</li>
+        <li>Ptejte se, co v grafu není: jiná období, jiné kategorie, zbytek seznamu.</li>
+        <li>Najděte zdroj dat a podívejte se na celý graf nebo tabulku.</li>
+      </ul>
+
+      <h2>Jak graf vytvořit</h2>
+      <ul>
+        <li>Když ukazujete jen část dat, napište to přímo do nadpisu, například „Pět nejméně žádaných dárků“, a uveďte zdroj celých dat.</li>
+        <li>Nevybírejte data jen podle toho, jestli podporují váš závěr.</li>
+      </ul>
+    </div>
+  </article>
+
+
+  <!-- ============ KAPITOLA 4 ============ -->
+
+  <!-- 4.1 Balírna -->
+  <article class="page" id="k4-balirna" data-chapter="Kapitola 4" data-title="Balírna" data-star="k4a">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 4 ---</p>
+      <h1>Balírna Santovy dílny, Severní pól</h1>
+    </header>
+
+    <div class="prose story">
+      <p>Výrobní pás konečně jel tak, jak měl. Stroje spokojeně vrčely a podle slepeného seznamu z nich začaly vyjíždět první dárky. Skřítci ale měli nový problém: kdo všechny ty dárky stihne zabalit?</p>
+      <p>„Bez Santy to nezvládneme,“ povzdychla si malá skřítka. „Loni balil celé noci.“</p>
+      <p>Starší skřítek zalovil ve složce a vytáhl další papír s grafem. „Tady jsou výsledky soutěže o nejrychlejšího baliče. Jestli to někdo zvládne, tak tihle.“</p>
+      <p>Skřítci se naklonili nad graf a ztichli. Šroubalův sloupec se tyčil vysoko nad všemi ostatními.</p>
+      <p>„Šroubal je fakt hvězda,“ hvízdl skřítek. „Ostatní na něj nemají ani z poloviny.“</p>
+      <p>„Jenže Šroubal od včerejška leží s angínou,“ špitla skřítka.</p>
+      <p>Bylo ticho. Bez zdaleka nejlepšího baliče neměli šanci to stihnout.</p>
+    </div>
+
+    <figure class="desk">
+      <figcaption class="visually-hidden">Obrázek: papír s výsledky soutěže, který starší skřítek vytáhl ze složky. Obsah papíru:</figcaption>
+      <div class="paper-wrap paper-wrap--tilt-left paper-wrap--narrow">
+        <div class="paper paper--clip">
+          <span class="paper-clip" aria-hidden="true"></span>
+          <p class="paper-title">Soutěž o nejrychlejšího baliče</p>
+          <div data-chart="balici90"></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="quiz" data-star="k4a">
+        <fieldset>
+          <legend class="quiz-question">Co je na grafu soutěže špatně?</legend>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">A</span>Osa y ukazuje procenta, a ne počet zabalených dárků.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Na ose y je počet dárků zabalených za hodinu. Podívejte se, u jakého čísla osa začíná.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">B</span>Sloupce jsou seřazené od nejlepšího, a proto Šroubal vyniká.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Pořadí sloupců jejich výšku nemění, Šroubal by vyčníval i uprostřed. Podívejte se na osu y.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">C</span>Šroubalův sloupec má jinou barvu, a proto vypadá vyšší.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Všechny sloupce mají stejnou barvu. Rozdíl dělá něco jiného – podívejte se na osu y.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button" data-correct="true"><span class="quiz-letter">D</span>Osa y začíná až na 90, a proto rozdíly vypadají větší.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Správně!</strong> Z Vidličkova výsledku (91) je nad devadesátkou vidět jen jeden dílek, ze Šroubalova (95) pět. Šroubalův sloupec proto vypadá pětkrát vyšší, i když je rozdíl jen 4 dárky za hodinu.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quiz-success" hidden>
+          <p class="quiz-star"><span class="gold" aria-hidden="true">★</span> Získali jste první hvězdičku za čtvrtou kapitolu.</p>
+          <p class="muted small">Čtvrtá kapitola má dvě otázky, druhá vás čeká hned na další stránce.</p>
+          <p><a class="button" href="#k4-tabule">Pokračovat</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 4.2 Graf od nuly -->
+  <article class="page" id="k4-tabule" data-chapter="Kapitola 4" data-title="Graf od nuly" data-star="k4b">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 4 ---</p>
+      <h1>Graf od nuly</h1>
+    </header>
+
+    <div class="prose story">
+      <p>Starší skřítek si graf přitáhl blíž. „Počkat… tahle osa přece nezačíná nulou,“ řekl zamračeně. Popadl křídu a na tabuli na stěně balírny nakreslil graf znovu, tentokrát s osou od nuly.</p>
+      <p>Skřítci zírali. Sloupce teď byly skoro stejně vysoké.</p>
+      <p>„Takže Matička je skoro stejně rychlá jako Šroubal?“ podivila se skřítka.</p>
+      <p>„A Hepčík, Kulička i Vidlička taky,“ přikývl starší skřítek. „Když přiložíme ruku k dílu všichni, zastoupíme Šroubala levou zadní.“</p>
+    </div>
+
+    <figure class="chalkboard">
+      <figcaption class="visually-hidden">Obrázek: stejný graf nakreslený křídou na tabuli v balírně, tentokrát s osou od nuly. Obsah tabule:</figcaption>
+      <p class="paper-title">Soutěž o nejrychlejšího baliče</p>
+      <div data-chart="balici0"></div>
+    </figure>
+
+    <div class="prose">
+      <div class="quiz" data-star="k4b">
+        <fieldset>
+          <legend class="quiz-question">Jak velký je ve skutečnosti rozdíl mezi Šroubalem a Vidličkou?</legend>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">A</span>Šroubal zabalí asi pětkrát víc dárků.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Tak to vypadalo v původním grafu, kde osa začínala na 90. Šroubal zabalí 95 dárků za hodinu, Vidlička 91.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">B</span>Šroubal zabalí asi dvakrát víc dárků.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Kdyby to tak bylo, byl by Šroubalův sloupec dvakrát vyšší. V grafu od nuly jsou sloupce skoro stejně vysoké.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button" data-correct="true"><span class="quiz-letter">C</span>Šroubal zabalí o 4 dárky za hodinu víc.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Správně!</strong> Šroubal zabalí 95 dárků za hodinu, Vidlička 91. Rozdíl jsou 4 dárky, tedy zhruba 4&nbsp;%. Ostatní baliči Šroubala bez potíží zastoupí.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">D</span>Šroubal zabalí o 40 dárků za hodinu víc.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Rozdíl je desetkrát menší: 95 − 91 = 4 dárky za hodinu.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quiz-success" hidden>
+          <p class="quiz-star"><span class="gold" aria-hidden="true">★</span> Získali jste druhou hvězdičku za čtvrtou kapitolu.</p>
+          <p><a class="button" href="#k4-osa-y">Přečíst vysvětlení</a></p>
+        </div>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- 4.3 Vysvětlení – lze použít i samostatně (odkaz: index.html#k4-osa-y) -->
+  <article class="page" id="k4-osa-y" data-chapter="Kapitola 4" data-title="Kde začíná osa">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Kapitola 4 ---</p>
+      <h1>Osa, která nezačíná nulou</h1>
+    </header>
+
+    <div class="prose">
+      <h2>Co se stalo</h2>
+      <p>Osa y v grafu soutěže začínala na 90. Sloupce proto ukazovaly jen to, co je nad devadesátkou: u Šroubala (95) pět dílků, u Vidličky (91) jediný. Šroubal tak vypadal pětkrát lepší než Vidlička. Ve skutečnosti zabalí za hodinu jen o 4 dárky víc, tedy zhruba o 4&nbsp;%.</p>
+
+      <h2>Proč nás to mate</h2>
+      <p>U sloupcového grafu porovnáváme výšku sloupců. Výška ale odpovídá hodnotě jen tehdy, když osa začíná nulou. Jinak se i malé rozdíly zdají obrovské.</p>
+    </div>
+
+    <figure class="compare">
+      <div class="compare-grid">
+        <div class="compare-item compare-item--bad" role="group" aria-labelledby="osa-1">
+          <div data-chart="balici90"></div>
+          <p class="compare-label" id="osa-1"><span class="mark mark--bad" aria-hidden="true">✗</span> Osa od 90 zveličuje rozdíly</p>
+        </div>
+        <div class="compare-item" role="group" aria-labelledby="osa-2">
+          <div data-chart="balici0"></div>
+          <p class="compare-label" id="osa-2"><span class="mark mark--good" aria-hidden="true">✓</span> Osa od nuly</p>
+        </div>
+      </div>
+      <figcaption>Stejná data, jen jinak nastavená osa y.</figcaption>
+    </figure>
+
+    <div class="prose">
+      <h2>Jak graf číst</h2>
+      <ul>
+        <li>Podívejte se, kde začíná osa y.</li>
+        <li>Porovnávejte čísla, ne jen výšku sloupců.</li>
+        <li>Když rozdíl vypadá velký, dopočítejte si ho: 95 − 91 = 4.</li>
+      </ul>
+
+      <h2>Jak graf vytvořit</h2>
+      <ul>
+        <li>Osa y sloupcového grafu má začínat nulou.</li>
+        <li>U spojnicového grafu, který ukazuje vývoj v čase, může osa začínat jinde než na nule. Musí to ale být na první pohled vidět.</li>
+      </ul>
+    </div>
+  </article>
+
+
+  <!-- ============ ZÁVĚR ============ -->
+  <article class="page" id="zaver" data-chapter="Závěr" data-title="Závěr">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Závěr ---</p>
+      <h1>Výrobní hala Santovy dílny, Severní pól</h1>
+    </header>
+
+    <div class="prose story">
+      <p>Pás vrčel, v balírně šustil balicí papír a skřítci si u práce prozpěvovali koledy, když se dveře haly rozlétly. Stála v nich paní Santová a za rukáv za sebou táhla Santu. Skřítek, kterého ráno poslali za paní Santovou, jim funěl v patách.</p>
+      <p>„Tak, tady ho máte,“ řekla paní Santová a postrčila Santu dopředu. Santa koukal do země a tváře měl rudé jako svůj kabát.</p>
+      <p>„Přišel domů, zavřel se v pokoji a celé hodiny trucoval,“ vysvětlovala paní Santová. „Nakonec jsem z něj vytáhla, co ho trápí. Prý lidé nechtějí Vánoce! Smála jsem se tak, že jsem se musela opřít o lednici. Pak jsem mu přinesla ty noviny a ukázala mu legendu.“</p>
+      <p>„Hned jsem věděl, že musím za vámi do dílny a pomoct vám zachránit Vánoce,“ zamumlal Santa. „Jenže jsem se styděl.“</p>
+      <p>„Tak jsem mu trochu pomohla,“ dodala paní Santová a pustila jeho rukáv.</p>
+      <p>Santa se rozhlédl po hale. Pás jel přesně tak, jak měl, z balírny vyjížděly zabalené dárky a na stole ležel slepený seznam přání. „Vypadá to, že jste je zachránili i beze mě,“ řekl dojatě.</p>
+      <p>„Stačilo dívat se na grafy pořádně,“ usmál se starší skřítek.</p>
+      <p>Santa se rozesmál, až se mu natřásalo břicho. Pak vzal tužku, něco napsal na kousek papíru a připíchl ho na nástěnku, přesně tam, kde ráno visel jeho smutný vzkaz.</p>
+    </div>
+
+    <figure class="corkboard">
+      <figcaption class="visually-hidden">Obrázek: korková nástěnka v dílně. Na místě ranního vzkazu teď visí nový, ručně psaný vzkaz od Santy s kontrolním seznamem. Vedle něj je pořád žlutý lísteček s nápisem „Inventura stuh v pátek!“ a rozpis směn v balírně. Text nového vzkazu:</figcaption>
+      <div class="cork-note cork-note--sticky" aria-hidden="true">Inventura stuh<br>v pátek!</div>
+      <div class="cork-note cork-note--list" aria-hidden="true">
+        <strong>Směny v balírně</strong>
+        <span class="fake-lines"></span>
+      </div>
+      <div class="santa-note santa-note--happy">
+        <span class="pin" aria-hidden="true"></span>
+        <p>Moji milí skřítci a skřítkyně,</p>
+        <p>než příště uvěřím nějakému grafu, zkontroluji:</p>
+        <ol>
+          <li>legendu – co znamenají barvy?</li>
+          <li>jednotky na osách – minuty, nebo hodiny?</li>
+          <li>jestli vidím celý graf – nechybí kus?</li>
+          <li>kde začíná osa y – je to nula?</li>
+        </ol>
+        <p>Děkuju, že jste zachránili Vánoce.</p>
+        <p class="signature">Santa Claus</p>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="finale">
+        <p class="finale-title">Konec příběhu</p>
+        <p>Ještě ale nekončíme. Zkuste, jestli stejné triky poznáte i na dvou skutečných grafech z Česka.</p>
+        <p><a class="button" href="#realne-sazby">Na skutečné grafy</a></p>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- ============ SKUTEČNÉ GRAFY Z ČESKA ============ -->
+
+  <!-- R.1 Úrokové sazby ČNB (Novinky.cz, 2018) -->
+  <article class="page" id="realne-sazby" data-chapter="Skutečné grafy" data-title="Úrokové sazby" data-star="r1">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Skutečné grafy ---</p>
+      <h1>Graf ze zpráv: úrokové sazby</h1>
+    </header>
+
+    <div class="prose">
+      <p class="lead">Santa už ví, na co si u grafů dát pozor. A vy? Následující dva grafy nejsou ze Severního pólu. Opravdu se objevily v Česku.</p>
+      <p>Když Česká národní banka (ČNB) na podzim 2018 znovu zvýšila úrokové sazby, server Novinky.cz zprávu doprovodil grafem, jak se hlavní úroková sazba ČNB vyvíjela od roku 2009. Takhle vypadal, jen jsme ho překreslili:</p>
+    </div>
+
+    <figure class="clipping clipping--wide">
+      <figcaption class="visually-hidden">Obrázek: výstřižek grafu ze zpravodajského webu. Obsah výstřižku:</figcaption>
+      <div class="clipping-paper">
+        <p class="np-chart-title">Základní úroková sazba ČNB</p>
+        <div data-chart="cnbNovinky"></div>
+        <p class="np-source">Překresleno podle rozboru Demagog.cz, data ČNB</p>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="quiz" data-star="r1">
+        <fieldset>
+          <legend class="quiz-question">Co je na tomto grafu zavádějící?</legend>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">A</span>Osa y nezačíná nulou, a proto změny vypadají větší.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Osa y tady začíná na nule. Podívejte se pozorně na data pod grafem.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">B</span>Graf ukazuje jen ta období, kdy sazby rostly.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> V grafu je vidět i pokles sazeb v letech 2009–2012. Podívejte se pozorně na data pod grafem.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button" data-correct="true"><span class="quiz-letter">C</span>Mezi sousedními body neuplyne pokaždé stejně času.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Správně!</strong> Graf ukazuje jen data, kdy ČNB sazbu měnila, a všechna je rozmístil stejně daleko od sebe. Mezi některými body je jen měsíc, mezi listopadem 2012 a srpnem 2017 ale skoro pět let. Celé to období, kdy byla sazba na rekordním minimu 0,05&nbsp;%, se tak smrsklo do jediného kroku. Navíc šikmá čára mezi body naznačuje plynulý pohyb, i když se sazba mění skokem.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">D</span>Sazby jsou v grafu v promile, a ne v procentech.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Osa y ukazuje sazbu v procentech, tak jak ji ČNB vyhlašuje. Podívejte se pozorně na data pod grafem.</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quiz-success" hidden>
+          <p class="quiz-star"><span class="gold" aria-hidden="true">★</span> Získali jste hvězdičku za první skutečný graf.</p>
+          <p>Takhle vypadají stejná data, když osa x odpovídá skutečnému času a sazba se mění skokem:</p>
+          <figure class="fixed-chart">
+            <p class="fixed-chart-title">Základní úroková sazba ČNB podle skutečného času</p>
+            <div data-chart="cnbSpravne"></div>
+          </figure>
+          <p><a class="button" href="#realne-urednici">Další skutečný graf</a></p>
+        </div>
+      </div>
+
+      <p class="sources">Zdroje: rozbor <a href="https://demagog.cz/diskuze/politici-a-stale-ty-grafy" target="_blank" rel="noopener">Politici a stále ty grafy</a> (Demagog.cz, 6. 12. 2018), data <a href="https://www.cnb.cz/cs/casto-kladene-dotazy/Jak-se-vyvijela-dvoutydenni-repo-sazba-CNB/" target="_blank" rel="noopener">Jak se vyvíjela dvoutýdenní repo sazba ČNB?</a> (cnb.cz). Graf jsme překreslili podle popisu v rozboru, originál se mohl v detailech lišit.</p>
+    </div>
+  </article>
+
+
+  <!-- R.2 Státní zaměstnanci (návrh státního rozpočtu na rok 2017) -->
+  <article class="page" id="realne-urednici" data-chapter="Skutečné grafy" data-title="Státní zaměstnanci" data-star="r2">
+    <header class="chapter-head">
+      <p class="chapter-num">--- Skutečné grafy ---</p>
+      <h1>Graf z rozpočtu: státní zaměstnanci</h1>
+    </header>
+
+    <div class="prose">
+      <p>V návrhu státního rozpočtu na rok 2017 ukázala vláda graf, kolik je v Česku státních zaměstnanců a kolik jich má přibýt. Zjednodušeně překreslený vypadá takhle:</p>
+    </div>
+
+    <figure class="real-figure">
+      <figcaption class="visually-hidden">Obrázek: graf z dokumentu Návrh státního rozpočtu na rok 2017. Obsah dokumentu:</figcaption>
+      <div class="paper-wrap">
+        <div class="paper paper--doc">
+          <p class="doc-head">Návrh státního rozpočtu na rok 2017</p>
+          <p class="paper-title">Počet státních zaměstnanců</p>
+          <div data-chart="urednici410"></div>
+        </div>
+      </div>
+    </figure>
+
+    <div class="prose">
+      <div class="quiz" data-star="r2">
+        <fieldset>
+          <legend class="quiz-question">O kolik procent má podle grafu státních zaměstnanců přibýt?</legend>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">A</span>Asi o 25&nbsp;%.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Tak to vypadá podle výšky sloupců, jenže osa y začíná až u 410 tisíc. Porovnejte čísla, ne výšku: 444,6 − 437 = 7,6 tisíce.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button" data-correct="true"><span class="quiz-letter">B</span>Asi o 2&nbsp;%.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Správně!</strong> Ze 437 tisíc na 444,6 tisíce je to 7,6 tisíce, tedy asi o 1,7&nbsp;%. Osa y ale začíná až u 410 tisíc, a tak druhý sloupec vypadá zhruba o čtvrtinu vyšší.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">C</span>Asi o 50&nbsp;%.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> To by jich muselo přibýt přes 200 tisíc. Podle grafu jich přibude 7,6 tisíce.</p>
+            </div>
+          </div>
+
+          <div class="quiz-item">
+            <button class="quiz-option" type="button"><span class="quiz-letter">D</span>Asi o 10&nbsp;%.</button>
+            <div class="quiz-feedback" hidden>
+              <p><strong>Ještě ne.</strong> Spočítejte to z čísel: 444,6 − 437 = 7,6 tisíce. Kolik je to procent ze 437 tisíc?</p>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="quiz-success" hidden>
+          <p class="quiz-star"><span class="gold" aria-hidden="true">★</span> Získali jste hvězdičku za druhý skutečný graf.</p>
+          <p>Takhle vypadají stejná čísla s osou od nuly:</p>
+          <figure class="fixed-chart">
+            <p class="fixed-chart-title">Počet státních zaměstnanců (osa od nuly)</p>
+            <div data-chart="urednici0"></div>
+          </figure>
+        </div>
+      </div>
+
+      <p class="sources">Zdroj: rozbor <a href="https://demagog.cz/diskuze/politici-a-jejich-grafy-vyrokdne" target="_blank" rel="noopener">Politici a jejich grafy</a> (Demagog.cz, 15. 12. 2016), který vychází z návrhu státního rozpočtu na rok 2017. Graf jsme zjednodušili na dva sloupce, osa y má stejný rozsah jako originál.</p>
+
+      <div class="finale">
+        <p class="finale-title">Konec</p>
+        <p class="final-stars" role="status"></p>
+        <p><a class="button" href="#uvod">Zpět na úvod</a></p>
+      </div>
+    </div>
+  </article>
+
+
+  <!-- ŠABLONA PRO DALŠÍ KAPITOLU – zkopírujte, upravte id, data-chapter a data-title:
+  <article class="page" id="k5-zacatek" data-chapter="Kapitola 5" data-title="Název části">
+    <header class="chapter-head">
+      <p class="chapter-num">- - - Kapitola 5 - - -</p>
+      <h1>Název kapitoly</h1>
+    </header>
+    <div class="prose story">
+      <p>Text příběhu…</p>
+    </div>
+  </article>
+  -->
+
+</main>
+
+<noscript>
+  <p class="noscript">Pro správné zobrazení grafů a menu zapněte v prohlížeči JavaScript.</p>
+</noscript>
+
+</body>
+</html>
